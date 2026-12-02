@@ -183,6 +183,8 @@
 		var/turf/old_turf = get_turf(parent)
 		qdel(parent)
 		new /obj/singularity/dark_matter(old_turf)
+		if(projectile.fired_from)
+			SEND_SIGNAL(projectile.fired_from, COMSIG_GAUSS_RIFLE_SINGULO_CONJURED)
 	qdel(projectile)
 	return COMPONENT_BULLET_BLOCKED
 

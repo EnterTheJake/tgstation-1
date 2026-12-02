@@ -70,6 +70,7 @@
 	user.balloon_alert(user, charge_alert)
 	user.playsound_local(get_turf(user), charge_sound, 100, TRUE)
 	on_charge_started(user, rifle)
+	SEND_SIGNAL(rifle, COMSIG_GAUSS_RIFLE_CHARGE_STARTED, src, user)
 
 	currently_charging = TRUE
 	var/spun_up = do_after(user, spun_time, focus, IGNORE_TARGET_LOC_CHANGE, extra_checks = CALLBACK(src, PROC_REF(charge_checks), user, focus))

@@ -32,6 +32,12 @@
 	/// Return to make the rifle refuse to fire the round
 	#define COMPONENT_DARKMATTER_REFUSED (1<<0)
 
+/// Called on the rifle when it starts winding up an empowered shot. Passes (obj/item/ammo_casing/energy/gauss/casing, mob/living/user)
+#define COMSIG_GAUSS_RIFLE_CHARGE_STARTED "gauss_rifle_charge_started"
+
+/// Called on the rifle when its darkmatter round turns a singularity into a dark matter one
+#define COMSIG_GAUSS_RIFLE_SINGULO_CONJURED "gauss_rifle_singulo_conjured"
+
 //---- Contractor Case Signals
 
 /// Called when the gun briefcase is locked

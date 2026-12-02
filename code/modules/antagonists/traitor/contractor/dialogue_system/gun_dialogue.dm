@@ -55,6 +55,10 @@
 	var/darkmatter_hip_fires = 0
 	/// How many nope lines we went through while refusing
 	var/darkmatter_nags = 0
+	/// Ammo-casing-type keyed lines for winding up an empowered shot
+	var/list/charge_up_by_ammo_type
+	/// You shot a singularity with darkmatter
+	var/list/darkmatter_singulo_conjured
 
 	/// Time since last idle complaint
 	COOLDOWN_DECLARE(lonely_cooldown)
@@ -246,11 +250,6 @@
 			new /datum/dialogue_sound('sound/items/weapons/contractor_gun/mode_swap_emp/mode_swap/mode_swap_emp_7_take1.ogg'),
 		),
 		/obj/item/ammo_casing/energy/gauss/gyro = list(
-//			giga_drillu_breakaaaaaaaaaa = list(
-//				new /datum/dialogue_sound('sound/items/weapons/contractor_gun/mode_swap_gyre/giga_drillu_breakaaaaaaaaaa/charge_up_gyre1_take2.ogg'),
-//				new /datum/dialogue_sound('sound/items/weapons/contractor_gun/mode_swap_gyre/giga_drillu_breakaaaaaaaaaa/charge_up_gyre2_take2.ogg'),
-//				new /datum/dialogue_sound('sound/items/weapons/contractor_gun/mode_swap_gyre/giga_drillu_breakaaaaaaaaaa/charge_up_gyre3_take2.ogg'),
-//			), // XANTODO: Sounds played when empowered shot
 			new /datum/dialogue_sound('sound/items/weapons/contractor_gun/mode_swap_gyre/mode_swap_gyre_1_take1.ogg'),
 			new /datum/dialogue_sound('sound/items/weapons/contractor_gun/mode_swap_gyre/mode_swap_gyre_2_take2.ogg'),
 			new /datum/dialogue_sound('sound/items/weapons/contractor_gun/mode_swap_gyre/mode_swap_gyre_3_take2.ogg'),
@@ -411,6 +410,21 @@
 	darkmatter_disappointment = list(
 		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/mode_swap_dark_matter/disappointment/darkmatter_disappointment_take1.ogg', priority = 1),
 	)
+	charge_up_by_ammo_type = list(
+		/obj/item/ammo_casing/energy/gauss/darkmatter = list(
+			new /datum/dialogue_sound('sound/items/weapons/contractor_gun/mode_swap_dark_matter/charging/charge_up1_take2.ogg'),
+			new /datum/dialogue_sound('sound/items/weapons/contractor_gun/mode_swap_dark_matter/charging/charge_up2_take2.ogg'),
+			new /datum/dialogue_sound('sound/items/weapons/contractor_gun/mode_swap_dark_matter/charging/charge_up3_take3.ogg'),
+		),
+		/obj/item/ammo_casing/energy/gauss/gyro = list(
+			new /datum/dialogue_sound('sound/items/weapons/contractor_gun/mode_swap_gyre/giga_drillu_breakaaaaaaaaaa/charge_up_gyre1_take2.ogg'),
+			new /datum/dialogue_sound('sound/items/weapons/contractor_gun/mode_swap_gyre/giga_drillu_breakaaaaaaaaaa/charge_up_gyre2_take2.ogg'),
+			new /datum/dialogue_sound('sound/items/weapons/contractor_gun/mode_swap_gyre/giga_drillu_breakaaaaaaaaaa/charge_up_gyre3_take2.ogg'),
+		),
+	)
+	darkmatter_singulo_conjured = list(
+		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/mode_swap_dark_matter/dark_matter_singulo_conjured/wtf_have_you_done.ogg', priority = 2),
+	)
 
 // XANTODO : Start implementing the lines
 
@@ -488,18 +502,6 @@
 		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/fps_arrived/fps_arrived_2_take1.ogg'),
 		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/fps_arrived/fps_arrived_3_take2.ogg'),
 		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/fps_arrived/fps_arrived_4_take1.ogg'),
-	)
-
-	mode_swap_dark_matter = list(
-		charging = list( // Start winding up the shot
-			new /datum/dialogue_sound('sound/items/weapons/contractor_gun/mode_swap_dark_matter/charging/charge_up1_take2.ogg'),
-			new /datum/dialogue_sound('sound/items/weapons/contractor_gun/mode_swap_dark_matter/charging/charge_up2_take2.ogg'),
-			new /datum/dialogue_sound('sound/items/weapons/contractor_gun/mode_swap_dark_matter/charging/charge_up3_take3.ogg'),
-		),
-		dark_matter_singulo_conjured = list( // When you shoot a singulo and turn it into a dark matter. :)
-			new /datum/dialogue_sound('sound/items/weapons/contractor_gun/mode_swap_dark_matter/dark_matter_singulo_conjured/wtf_have_you_done.ogg'),
-		),
-
 	)
 
 	moon_conversion = list( // While acting as a moonatic, all other lines are blocked. The only lines that can play are these ones:
@@ -606,6 +608,8 @@
 	apply_channel_to_sound_list(darkmatter_refusal)
 	apply_channel_to_sound_list(darkmatter_concession)
 	apply_channel_to_sound_list(darkmatter_disappointment)
+	apply_channel_to_sound_pool_list(assoc_to_values(charge_up_by_ammo_type))
+	apply_channel_to_sound_list(darkmatter_singulo_conjured)
 
 /datum/component/dialogue_system/contractor_gun/RegisterWithParent()
 	. = ..()
@@ -627,15 +631,18 @@
 	RegisterSignal(parent, COMSIG_GAUSS_RIFLE_OVERHEATED_TRYSHOOT, PROC_REF(try_shoot_overheated))
 	RegisterSignal(parent, COMSIG_GAUSS_RIFLE_SCOPE_KICK, PROC_REF(on_point_blank))
 	RegisterSignal(parent, COMSIG_GAUSS_RIFLE_DARKMATTER_TRIGGER, PROC_REF(on_darkmatter_trigger))
+	RegisterSignal(parent, COMSIG_GAUSS_RIFLE_CHARGE_STARTED, PROC_REF(on_charge_started))
+	RegisterSignal(parent, COMSIG_GAUSS_RIFLE_SINGULO_CONJURED, PROC_REF(on_singulo_conjured))
 
 /// Helper proc, plays a sound from a given sound pool.
-/datum/component/dialogue_system/contractor_gun/proc/emit_sound_from_list(list/sound_list)
+/datum/component/dialogue_system/contractor_gun/proc/emit_sound_from_list(list/sound_list, repeatable = FALSE)
 	if(!length(sound_list))
 		return
 	var/datum/dialogue_sound/sound = pick_available_sound(sound_list, parent, parent)
 	if(isnull(sound))
 		return
-	sound_list -= sound
+	if(!repeatable)
+		sound_list -= sound
 	sound.play(location = parent)
 	var/line_duration = rustg_sound_length(sound.sound_path)
 	SEND_SIGNAL(parent, COMSIG_DIALOGUE_SOUND_EMITTED, line_duration)
@@ -946,6 +953,16 @@
 	var/datum/dialogue_sound/sound = darkmatter_concession[1]
 	if(sound.play(location = parent))
 		darkmatter_mood = DARKMATTER_STEVE_RESIGNED
+
+/// Winding up an empowered shot
+/datum/component/dialogue_system/contractor_gun/proc/on_charge_started(datum/source, obj/item/ammo_casing/energy/gauss/casing, mob/living/user)
+	SIGNAL_HANDLER
+	emit_sound_from_list(charge_up_by_ammo_type[casing.type], repeatable = TRUE)
+
+/// Our darkmatter round just turned a singularity into a dark matter one
+/datum/component/dialogue_system/contractor_gun/proc/on_singulo_conjured(datum/source)
+	SIGNAL_HANDLER
+	emit_sound_from_list(darkmatter_singulo_conjured)
 
 #undef DARKMATTER_STEVE_ANNOYED
 #undef DARKMATTER_STEVE_REFUSING
