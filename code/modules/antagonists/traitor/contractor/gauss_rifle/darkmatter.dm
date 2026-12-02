@@ -9,7 +9,7 @@
 	max_charge_time = 4 SECONDS
 	charged_cooldown_time = 5 MINUTES
 	charge_alert = "charging..."
-	charge_sound = 'sound/effects/magic/lightning_chargeup.ogg'
+	charge_sound = 'sound/items/weapons/contractor_gun/_bullet_sounds/darkmatter_charging.ogg'
 	fire_sound = 'sound/items/weapons/contractor_gun/_bullet_sounds/darkmatter_fired.ogg'
 	/// How long the rifle stays overheated after it shoots
 	var/darkmatter_overheat = 15 SECONDS
@@ -58,7 +58,7 @@
 	var/obj/item/gun/energy/gauss_rifle/rifle = astype(loc)
 	if(isnull(rifle))
 		return
-	rifle.overheat(antimatter_overheat)
+	rifle.overheat(darkmatter_overheat)
 	rifle.cell?.use(rifle.cell.charge, force = TRUE)
 
 /obj/projectile/bullet/gauss/darkmatter
@@ -224,9 +224,9 @@
 		victim.apply_status_effect(/datum/status_effect/frail)
 
 /// Shell-shocked, you're near-sighted for a short bit
-/datum/antimatter_discharge/proc/narrow_vision(mob/living/victim)
-	victim.assign_nearsightedness(GAUSS_ANTIMATTER_TRAIT, 2, FALSE)
-	addtimer(CALLBACK(victim, TYPE_PROC_REF(/mob/living, remove_status_effect), /datum/status_effect/grouped/nearsighted, GAUSS_ANTIMATTER_TRAIT), vision_narrow_duration)
+/datum/darkmatter_discharge/proc/narrow_vision(mob/living/victim)
+	victim.assign_nearsightedness(GAUSS_DARKMATTER_TRAIT, 2, FALSE)
+	addtimer(CALLBACK(victim, TYPE_PROC_REF(/mob/living, remove_status_effect), /datum/status_effect/grouped/nearsighted, GAUSS_DARKMATTER_TRAIT), vision_narrow_duration)
 
 /datum/darkmatter_discharge/proc/end_discharge()
 	discharging = FALSE
@@ -240,7 +240,7 @@
 	return ..()
 
 /// Visual indicator for where you're gonna get pulled into the AOE
-/obj/effect/temp_visual/antimatter_field
+/obj/effect/temp_visual/darkmatter_field
 	icon = null
 	icon_state = null
 	duration = 1.5 SECONDS
@@ -257,7 +257,7 @@
 	if(particles)
 		particles.spawning = 0
 
-/obj/effect/temp_visual/antimatter_anomaly
+/obj/effect/temp_visual/darkmatter_anomaly
 	icon = 'icons/effects/effects.dmi'
 	icon_state = "shield2"
 	duration = 2 SECONDS
