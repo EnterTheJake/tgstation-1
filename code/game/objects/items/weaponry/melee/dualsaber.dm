@@ -168,10 +168,13 @@
 			final_block_chance -= 25 //We aren't AS good at blocking physical projectiles, like ballistics and thermals
 
 	if(attack_type == LEAP_ATTACK)
-		final_block_chance -= 50 //We are particularly bad at blocking someone JUMPING at us..
+		final_block_chance = ENERGY_BLADE_LEAP_BLOCK_CHANCE
 
 	if(attack_type == OVERWHELMING_ATTACK)
 		final_block_chance = 0 //Far too small to block these kinds of attacks.
+
+	if(HAS_TRAIT(hitby, TRAIT_UNBLOCKABLE_BY_ENERGY_BLADES))
+		final_block_chance = 0
 
 	return ..()
 

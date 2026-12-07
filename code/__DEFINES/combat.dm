@@ -147,6 +147,11 @@ DEFINE_BITFIELD(status_flags, list(
 /// We're being attacked with an oversized object, perhaps a road roller. Not that anyone use such a thing as a waepon. So only relevant for certain mech based attacks.
 #define OVERWHELMING_ATTACK 6
 
+/// Chance for an energy blade to block a leap, such as a pounce or a charge
+#define ENERGY_BLADE_LEAP_BLOCK_CHANCE 50
+/// Tackle skill of a body thrown at someone holding an energy blade, same as rocket gloves
+#define TACKLE_IMPACT 7
+
 /// Used in check block to get what mob is attacking the blocker.
 #define GET_ASSAILANT(weapon) (get(weapon, /mob/living))
 

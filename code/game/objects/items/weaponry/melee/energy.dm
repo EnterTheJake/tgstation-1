@@ -215,7 +215,9 @@
 		return FALSE
 
 	if(attack_type == LEAP_ATTACK)
-		final_block_chance -= 25 //OH GOD GET IT OFF ME
+		final_block_chance = ENERGY_BLADE_LEAP_BLOCK_CHANCE
+	if(HAS_TRAIT(hitby, TRAIT_UNBLOCKABLE_BY_ENERGY_BLADES))
+		final_block_chance = 0
 
 	return ..()
 
@@ -520,7 +522,9 @@
 		return FALSE
 
 	if(attack_type == LEAP_ATTACK)
-		final_block_chance -= 25
+		final_block_chance = ENERGY_BLADE_LEAP_BLOCK_CHANCE
+	if(HAS_TRAIT(hitby, TRAIT_UNBLOCKABLE_BY_ENERGY_BLADES))
+		final_block_chance = 0
 
 	if(prob(final_block_chance) && charge)
 		expend_charge(owner)

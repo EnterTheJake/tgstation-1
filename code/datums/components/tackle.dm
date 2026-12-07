@@ -133,6 +133,7 @@
  *
  * Then, we figure out what effect we want, and we get to work! Note that with standard gripper gloves and no modifiers, the range of rolls is (-3, 3). The results are as follows, based on what we rolled:
  * * -inf to -1: We have a negative roll result, which means something unfortunate or less than ideal happens to our sacker! Could mean just getting knocked down, but it could also mean they get a concussion. Ouch.
+ *   If the target holds an energy blade, -2 or lower gets the sacker's arm slashed open, -5 or lower loses them the arm, and -9 or lower loses them their head. Clumsy or cursed sackers always lose their head. Either way they fly past the target.
  * * 0: We get a relatively neutral result, mildly favouring the tackler.
  * * 1 to inf: We get a positive roll result, which means we get a reasonable to significant advantage against the target!
  *
@@ -155,14 +156,24 @@
 	var/mob/living/carbon/target = hit
 	var/tackle_word = HAS_TRAIT(user, TRAIT_CATLIKE_INSTINCT) ? "pounce" : "tackle" //If cat, "pounce" instead of "tackle".
 
-	var/roll = rollTackle(target)
+	var/obj/item/defending_blade = target.get_parrying_blade()
+
+	var/roll = rollTackle(target, defending_blade)
 	tackling = FALSE
 	tackle.gentle = TRUE
 
-	if(target.check_block(user, 0, user.name, attack_type = LEAP_ATTACK))
+	ADD_TRAIT(user, TRAIT_UNBLOCKABLE_BY_ENERGY_BLADES, REF(src))
+	var/blocked = target.check_block(user, 0, user.name, attack_type = LEAP_ATTACK)
+	REMOVE_TRAIT(user, TRAIT_UNBLOCKABLE_BY_ENERGY_BLADES, REF(src))
+	if(blocked)
 		user.visible_message(span_danger("[user]'s tackle is blocked by [target], softening the effect!"), span_userdanger("Your tackle is blocked by [target], softening the effect!"), ignored_mobs = target)
 		to_chat(target, span_userdanger("[target] blocks [user]'s tackle attempt, softening the effect!"))
 		neutral_outcome(user, target, tackle_word) //Forces a neutral outcome so you're not screwed too much from being blocked while tackling
+		return COMPONENT_MOVABLE_IMPACT_FLIP_HITPUSH
+
+	if(defending_blade && blade_outcome(user, target, defending_blade, roll))
+		tackling = TRUE
+		user.fly_past(target, tackle)
 		return COMPONENT_MOVABLE_IMPACT_FLIP_HITPUSH
 
 	switch(roll)
@@ -176,6 +187,18 @@
 			positive_outcome(user, target, roll, tackle_word)
 
 	return COMPONENT_MOVABLE_IMPACT_FLIP_HITPUSH
+
+/// Cuts up a tackler who rolled badly into an energy blade. Returns TRUE if something was cut
+/datum/component/tackler/proc/blade_outcome(mob/living/carbon/user, mob/living/carbon/target, obj/item/blade, roll)
+	if((roll <= -9 || HAS_TRAIT(user, TRAIT_CLUMSY) || HAS_TRAIT(user, TRAIT_CURSED)) && user.blade_cut_limbs(target, blade, zones = list(BODY_ZONE_HEAD)))
+		return TRUE
+	if(roll <= -5 && user.blade_cut_limbs(target, blade))
+		user.Paralyze(3 SECONDS)
+		return TRUE
+	if(roll <= -2 && user.blade_cut_limbs(target, blade, sever = FALSE))
+		user.Knockdown(3 SECONDS)
+		return TRUE
+	return FALSE
 
 /// Helper to do a grab and then adjust the grab state if necessary
 /datum/component/tackler/proc/do_grab(mob/living/carbon/tackler, mob/living/carbon/tackled, skip_to_state = GRAB_PASSIVE)
@@ -349,75 +372,9 @@
  * In addition, after subtracting the defender's mod and adding the attacker's mod to the roll, the component's base (skill) mod is added as well. Some sources of tackles
  * are better at taking people down, like the bruiser and rocket gloves, while the dolphin gloves have a malus in exchange for better mobility.
 */
-/datum/component/tackler/proc/rollTackle(mob/living/carbon/target)
-	var/defense_mod = 0
+/datum/component/tackler/proc/rollTackle(mob/living/carbon/target, obj/item/defending_blade)
+	var/defense_mod = target.get_tackle_defense(defending_blade)
 	var/attack_mod = 0
-
-	// DE-FENSE
-
-	// Drunks are easier to knock off balance
-	var/target_drunkenness = target.get_drunk_amount()
-	if(target_drunkenness > 60)
-		defense_mod -= 3
-	else if(target_drunkenness > 30)
-		defense_mod -= 1
-
-	//Arms contribute a great deal to potential tackling prowess and defense. Better arms = better bonus
-	var/obj/item/bodypart/arm/defender_arm = target.get_active_hand()
-
-	if(defender_arm) //the target may not actually have arms
-		defense_mod += (defender_arm.unarmed_effectiveness/10)
-	else //sucks to be you if you don't though haha
-		defense_mod -= 2
-
-	if(HAS_TRAIT(target, TRAIT_CLUMSY))
-		defense_mod -= 2
-	if(HAS_TRAIT(target, TRAIT_OFF_BALANCE_TACKLER)) // chonkers are harder to knock over
-		defense_mod += 1
-	if(HAS_TRAIT(target, TRAIT_GRABWEAKNESS))
-		defense_mod -= 2
-
-	if(HAS_TRAIT(target, TRAIT_GIANT))
-		defense_mod += 2
-	if(target.get_organic_health() < 50)
-		defense_mod -= 1
-
-	var/leg_wounds = 0 // -1 defense per 2 leg wounds
-	for(var/i in target.all_wounds)
-		var/datum/wound/iterwound = i
-		if((iterwound.limb.body_zone in list(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)))
-			leg_wounds++
-	defense_mod -= round(leg_wounds * 0.5)
-
-	if(ishuman(target))
-		var/mob/living/carbon/human/tackle_target = target
-
-		if(tackle_target.mob_height <= HUMAN_HEIGHT_SHORTEST) //WHO ARE YOU CALLING SHORT?
-			defense_mod -= 2
-
-		if(isnull(tackle_target.wear_suit) && isnull(tackle_target.w_uniform)) // who honestly puts all of their effort into tackling a naked guy?
-			defense_mod += 2
-		if(tackle_target.mob_negates_gravity())
-			defense_mod += 1
-		if(HAS_TRAIT(tackle_target, TRAIT_BRAWLING_KNOCKDOWN_BLOCKED)) // riot armor and such
-			defense_mod += 5
-
-		var/obj/item/organ/tail/lizard/el_tail = tackle_target.get_organ_slot(ORGAN_SLOT_EXTERNAL_TAIL)
-		if(HAS_TRAIT(tackle_target, TRAIT_TACKLING_TAILED_DEFENDER) && !el_tail)
-			defense_mod -= 1
-		if(el_tail && (el_tail.wag_flags & WAG_WAGGING)) // lizard tail wagging is robust and can swat away assailants!
-			defense_mod += 1
-
-		var/obj/item/organ/cyberimp/chest/spine/potential_spine = tackle_target.get_organ_slot(ORGAN_SLOT_SPINE)
-		if(istype(potential_spine))
-			defense_mod += potential_spine.strength_bonus
-
-		if(istype(tackle_target.wear_suit, /obj/item/clothing/suit/hooded/cultrobes/eldritch/blade))
-			defense_mod += 8
-		if(istype(tackle_target.wear_suit, /obj/item/clothing/suit/hooded/cultrobes/eldritch/rust))
-			var/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust/rust_robes = tackle_target.wear_suit
-			if(rust_robes.rusted)
-				defense_mod += 10
 
 	// OF-FENSE
 	var/mob/living/carbon/sacker = parent
@@ -477,6 +434,79 @@
 	var/randomized_tackle_roll = rand(-3, 3) - defense_mod + attack_mod + skill_mod
 	return randomized_tackle_roll
 
+/// Returns how hard we are to knock over with a tackle, see [rollTackle()][/datum/component/tackler/proc/rollTackle]
+/mob/living/carbon/proc/get_tackle_defense(obj/item/defending_blade)
+	var/defense_mod = 0
+
+	// Drunks are easier to knock off balance
+	var/drunkenness = get_drunk_amount()
+	if(drunkenness > 60)
+		defense_mod -= 3
+	else if(drunkenness > 30)
+		defense_mod -= 1
+
+	//Arms contribute a great deal to potential tackling prowess and defense. Better arms = better bonus
+	var/obj/item/bodypart/arm/defender_arm = get_active_hand()
+
+	if(defender_arm) //the target may not actually have arms
+		defense_mod += (defender_arm.unarmed_effectiveness/10)
+	else //sucks to be you if you don't though haha
+		defense_mod -= 2
+
+	if(HAS_TRAIT(src, TRAIT_CLUMSY))
+		defense_mod -= 2
+	if(HAS_TRAIT(src, TRAIT_OFF_BALANCE_TACKLER)) // chonkers are harder to knock over
+		defense_mod += 1
+	if(HAS_TRAIT(src, TRAIT_GRABWEAKNESS))
+		defense_mod -= 2
+
+	if(HAS_TRAIT(src, TRAIT_GIANT))
+		defense_mod += 2
+	if(get_organic_health() < 50)
+		defense_mod -= 1
+	if(HAS_TRAIT(src, TRAIT_TACKLING_STURDY_DEFENDER))
+		defense_mod += 5
+	if(defending_blade)
+		defense_mod += istype(defending_blade, /obj/item/dualsaber) ? 6 : 3
+
+	var/leg_wounds = 0 // -1 defense per 2 leg wounds
+	for(var/i in all_wounds)
+		var/datum/wound/iterwound = i
+		if((iterwound.limb.body_zone in list(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)))
+			leg_wounds++
+	defense_mod -= round(leg_wounds * 0.5)
+
+	if(ishuman(src))
+		var/mob/living/carbon/human/tackle_target = src
+
+		if(tackle_target.mob_height <= HUMAN_HEIGHT_SHORTEST) //WHO ARE YOU CALLING SHORT?
+			defense_mod -= 2
+
+		if(isnull(tackle_target.wear_suit) && isnull(tackle_target.w_uniform)) // who honestly puts all of their effort into tackling a naked guy?
+			defense_mod += 2
+		if(tackle_target.mob_negates_gravity())
+			defense_mod += 1
+		if(HAS_TRAIT(tackle_target, TRAIT_BRAWLING_KNOCKDOWN_BLOCKED)) // riot armor and such
+			defense_mod += 5
+
+		var/obj/item/organ/tail/lizard/el_tail = tackle_target.get_organ_slot(ORGAN_SLOT_EXTERNAL_TAIL)
+		if(HAS_TRAIT(tackle_target, TRAIT_TACKLING_TAILED_DEFENDER) && !el_tail)
+			defense_mod -= 1
+		if(el_tail && (el_tail.wag_flags & WAG_WAGGING)) // lizard tail wagging is robust and can swat away assailants!
+			defense_mod += 1
+
+		var/obj/item/organ/cyberimp/chest/spine/potential_spine = tackle_target.get_organ_slot(ORGAN_SLOT_SPINE)
+		if(istype(potential_spine))
+			defense_mod += potential_spine.strength_bonus
+
+		if(istype(tackle_target.wear_suit, /obj/item/clothing/suit/hooded/cultrobes/eldritch/blade))
+			defense_mod += 8
+		if(istype(tackle_target.wear_suit, /obj/item/clothing/suit/hooded/cultrobes/eldritch/rust))
+			var/obj/item/clothing/suit/hooded/cultrobes/eldritch/rust/rust_robes = tackle_target.wear_suit
+			if(rust_robes.rusted)
+				defense_mod += 10
+
+	return defense_mod
 
 /**
  * This is where we handle diving into dense atoms, generally with effects ranging from bad to REALLY bad. This works as a percentile roll that is modified in two steps as detailed below. The higher

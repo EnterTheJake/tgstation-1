@@ -70,7 +70,7 @@
 /datum/uplink_item/dangerous/doublesword
 	name = "Double-Bladed Energy Sword"
 	desc = "The double-bladed energy sword does slightly more damage than a standard energy sword and will deflect \
-			energy projectiles it blocks, but requires two hands to wield. It also struggles to protect you from tackles."
+			energy projectiles it blocks, but requires two hands to wield. Anyone trying to tackle its wielder had better not miss."
 	population_minimum = TRAITOR_POPULATION_LOWPOP
 	item = /obj/item/dualsaber
 

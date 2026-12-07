@@ -29,8 +29,27 @@
 	QDEL_NULL(breathing_loop)
 	GLOB.carbon_list -= src
 
+/// Keeps us flying through whatever we just hit, at the same speed, for the rest of the throw
+/mob/living/carbon/proc/fly_past(atom/hit_atom, datum/thrownthing/flight)
+	var/fly_dir = get_dir(flight.starting_turf, hit_atom) || flight.init_dir
+	var/range = max(flight.maxrange - flight.dist_travelled, 1)
+	forceMove(get_turf(hit_atom))
+	addtimer(CALLBACK(src, TYPE_PROC_REF(/atom/movable, throw_at), get_ranged_target_turf(hit_atom, fly_dir, range), range, flight.speed, flight.get_thrower(), FALSE), 1)
+
 /mob/living/carbon/throw_impact(atom/hit_atom, datum/thrownthing/throwingdatum)
+	var/thrown_body = istype(throwingdatum) && throwingdatum.get_thrower() != src && !throwingdatum.gentle
+	if(thrown_body && iscarbon(hit_atom))
+		var/mob/living/carbon/blocker = hit_atom
+		var/obj/item/blade = blocker.get_parrying_blade()
+		if(blade)
+			var/roll = rand(-3, 3) + TACKLE_IMPACT - blocker.get_tackle_defense(blade)
+			if(roll <= -2 && blade_cut_limbs(blocker, blade, sever = roll <= -5, zones = list(BODY_ZONE_L_LEG, BODY_ZONE_R_LEG)))
+				fly_past(blocker, throwingdatum)
+				return
+	if(thrown_body)
+		ADD_TRAIT(src, TRAIT_UNBLOCKABLE_BY_ENERGY_BLADES, REF(src))
 	. = ..()
+	REMOVE_TRAIT(src, TRAIT_UNBLOCKABLE_BY_ENERGY_BLADES, REF(src))
 	var/hurt = TRUE
 	var/extra_speed = 0
 	var/oof_noise = FALSE //We smacked something with denisty, so play a noise
@@ -62,8 +81,10 @@
 		if(!hurt)
 			return
 
-		if(. == SUCCESSFUL_BLOCK || victim.check_block(src, 0, "[name]", LEAP_ATTACK))
-			blocked = TRUE
+		if(thrown_body)
+			ADD_TRAIT(src, TRAIT_UNBLOCKABLE_BY_ENERGY_BLADES, REF(src))
+		blocked = (. == SUCCESSFUL_BLOCK) || victim.check_block(src, 0, "[name]", LEAP_ATTACK)
+		REMOVE_TRAIT(src, TRAIT_UNBLOCKABLE_BY_ENERGY_BLADES, REF(src))
 
 		take_bodypart_damage(10 + 5 * extra_speed, check_armor = TRUE, wound_bonus = extra_speed * 5)
 		Paralyze(2 SECONDS)
