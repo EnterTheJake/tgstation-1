@@ -13,7 +13,7 @@
 	weapon_weight = WEAPON_HEAVY
 	w_class = WEIGHT_CLASS_BULKY
 	fire_delay = 2 SECONDS
-	fire_mode_switch_sound = SFX_FIRE_MODE_SWITCH
+	fire_mode_switch_sound = /datum/sound_effect/fire_mode_switch
 	slot_flags = ITEM_SLOT_BACK
 	automatic_charge_overlays = FALSE
 	cell_type = /obj/item/stock_parts/power_store/gauss_nanites
