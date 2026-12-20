@@ -77,6 +77,15 @@
 /// global signal sent when a nuclear device is detonating (/obj/machinery/nuclearbomb/nuke/exploding_nuke)
 #define COMSIG_GLOB_NUKE_DEVICE_DETONATING "!nuclear_device_detonating"
 
+/// global signal after a contractor implant bomb detonates (/obj/item/contractor_bomb)
+#define COMSIG_GLOB_CONTRACTOR_BOMB_EXPLODING "!contractor_bomb_exploding"
+
+/// global signal after a contractor implant bomb is defused (/obj/item/contractor_bomb)
+#define COMSIG_GLOB_CONTRACTOR_BOMB_DEFUSED "!contractor_bomb_defused"
+
+/// Global signal sent when a heretic ascends (/datum/heretic_knowledge/ultimate)
+#define COMSIG_GLOB_HERETIC_ASCENDED "!heretic_ascended"
+
 /// Global signal sent when a puzzle piece is completed (light mechanism, etc.) (try_id)
 #define COMSIG_GLOB_PUZZLE_COMPLETED "!puzzle_completed"
 

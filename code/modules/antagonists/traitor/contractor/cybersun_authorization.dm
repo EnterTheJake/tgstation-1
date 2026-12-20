@@ -97,6 +97,7 @@
 			if(QDELETED(bomb) || bomb.active || bomb.detonating)
 				return TRUE
 			SEND_SIGNAL(bomb, COMSIG_CONTRACTOR_UI_BOMB_ARMED)
+			SEND_SIGNAL(contractor_state.owner.current, COMSIG_CONTRACTOR_UI_BOMB_ARMED) // Send the same signal to the mob that we activated the bomb
 			bomb.arm()
 			return TRUE
 

@@ -86,6 +86,14 @@
 	var/datum/callback/greentext_callback
 	var/list/greentext
 	var/list/redtext
+	/// Bomb was activated via the contractor UI
+	var/list/bomb_activation
+	/// Bomb has exploded :sunglasses:
+	var/list/bomb_detonated
+	/// Plays if the crew disarms the bomb (Via surgery basically)
+	var/list/bomb_defused
+	/// Big list of events that you do *NOT* want to be seeing
+	var/list/apocalypse
 
 /datum/component/dialogue_system/contractor_gun/setup_sound_lists()
 	. = ..()
@@ -426,44 +434,10 @@
 		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/mode_swap_dark_matter/dark_matter_singulo_conjured/wtf_have_you_done.ogg', priority = 2),
 	)
 
-// XANTODO : Start implementing the lines
-
-/*
-	apocalypse = list( // Heretic stuff
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_ash_take3.ogg'), // Ash ascension
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_blade_blocks_near_gun_take2.ogg'), // Bullet blocked by blade heretic knife
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_blade_take4.ogg'), // Blade Ascension
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_blob_take1.ogg'), // Blob reaches critical mass
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_cosmic_stargazer_beam_take1.ogg'), // Witnessing a gazer laser
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_cosmic_stargazer_beam_take4.ogg'), // Witnessing a gazer laser
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_cosmic_take2.ogg'), // Cosmic ascension
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_darkmatter_take1.ogg'), // Dark singularity announcement
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_flesh_take2.ogg'), // Flesh ascension
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_flesh_worm_spotted.ogg'), // First time you see the worm
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_lock_take1.ogg'), // Lock ascension
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_moon_take5.ogg'), // Moon ascension
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_narsie_ritual_take1.ogg'), // Cultists began the ritual
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_narsie_ritual_user_is_cultist_take1.ogg'), // Began the ritual as a cultist
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_narsie_take1.ogg'), // Narsie successfully summoned
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_nuclear_detonation_nanotrasen_rare_take1.ogg'), // Any Nuke going off
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_resonance_cascade_take1.ogg'), // Resonance cascade
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_revolution_take2.ogg'), // Revs winning
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_rust_take1.ogg'), // Rust ascension
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_singularity_take1.ogg'), // Singulo spawned
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_tesla_take1.ogg'), // Tesla spawned
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_void_take1.ogg'), // Void ascension
-	)
-
 	bomb_activation = list( // Activate the bomb via the UI
 		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/bomb_activation/bomb_activation_1_take2.ogg'),
 		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/bomb_activation/bomb_activation_2_take1.ogg'),
 		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/bomb_activation/bomb_activation_3_take2.ogg'),
-	)
-
-	bomb_defused = list( // Bomb was disarmed (Not from the UI). NOTE: The gun doesnt give a fuck if the contractor disables the bomb
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/bomb_defused/bomb_defused_1_take2.ogg'),
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/bomb_defused/bomb_defused_2_take2.ogg'),
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/bomb_defused/bomb_defused_knows_take1.ogg'), // SPEFICIALLY Gun has met the bomb
 	)
 
 	bomb_detonated = list( // Bomb went off
@@ -474,6 +448,42 @@
 		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/bomb_detonated/bomb_detonated_knows3_take3.ogg'), // Gun met bomb
 	)
 
+	bomb_defused = list( // Bomb was disarmed (Not from the UI). NOTE: The gun doesnt give a fuck if the contractor disables the bomb
+		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/bomb_defused/bomb_defused_1_take2.ogg'),
+		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/bomb_defused/bomb_defused_2_take2.ogg'),
+		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/bomb_defused/bomb_defused_knows_take1.ogg'), // SPEFICIALLY Gun has met the bomb
+	)
+
+	apocalypse = list( // Ascensions, round-ending stuff, etc. BIIIIIIIG PROBLEMS
+		//---- Ascenscions first:
+		PATH_ASH = list(new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_ash_take3.ogg')), // Ash ascension
+		PATH_BLADE = list(new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_blade_take4.ogg')), // Blade ascension
+		PATH_COSMIC = list(new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_cosmic_take2.ogg')), // Cosmic ascension
+		PATH_FLESH = list(new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_flesh_take2.ogg')), // Flesh ascension
+		PATH_LOCK = list(new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_lock_take1.ogg')), // Lock ascension
+		PATH_MOON = list(new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_moon_take5.ogg')), // Moon ascension
+		PATH_RUST = list(new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_rust_take1.ogg')), // Rust ascension
+		PATH_VOID = list(new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_void_take1.ogg')), // Void ascension
+
+		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_blade_blocks_near_gun_take2.ogg'), // Bullet blocked by blade heretic knife
+		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_blob_take1.ogg'), // Blob reaches critical mass
+		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_cosmic_stargazer_beam_take1.ogg'), // Witnessing a gazer laser
+		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_cosmic_stargazer_beam_take4.ogg'), // Witnessing a gazer laser
+		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_darkmatter_take1.ogg'), // Dark singularity announcement
+		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_flesh_worm_spotted.ogg'), // First time you see the worm
+		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_narsie_ritual_take1.ogg'), // Cultists began the ritual
+		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_narsie_ritual_user_is_cultist_take1.ogg'), // Began the ritual as a cultist
+		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_narsie_take1.ogg'), // Narsie successfully summoned
+		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_nuclear_detonation_nanotrasen_rare_take1.ogg'), // Any Nuke going off
+		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_resonance_cascade_take1.ogg'), // Resonance cascade
+		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_revolution_take2.ogg'), // Revs winning
+		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_singularity_take1.ogg'), // Singulo spawned
+		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_tesla_take1.ogg'), // Tesla spawned
+	)
+
+// XANTODO : Start implementing the lines
+
+/*
 	contractor_borg = list( // Cubie lines
 		greetings = list( // Borg summoned
 			new /datum/dialogue_sound('sound/items/weapons/contractor_gun/contractor_borg/greetings/cube_greet1_take2.ogg'),
@@ -610,6 +620,10 @@
 	apply_channel_to_sound_list(darkmatter_disappointment)
 	apply_channel_to_sound_pool_list(assoc_to_values(charge_up_by_ammo_type))
 	apply_channel_to_sound_list(darkmatter_singulo_conjured)
+	apply_channel_to_sound_list(bomb_activation)
+	apply_channel_to_sound_list(bomb_detonated)
+	apply_channel_to_sound_list(bomb_defused)
+	apply_channel_to_sound_pool_list(assoc_to_values(apocalypse))
 
 /datum/component/dialogue_system/contractor_gun/RegisterWithParent()
 	. = ..()
@@ -633,6 +647,9 @@
 	RegisterSignal(parent, COMSIG_GAUSS_RIFLE_DARKMATTER_TRIGGER, PROC_REF(on_darkmatter_trigger))
 	RegisterSignal(parent, COMSIG_GAUSS_RIFLE_CHARGE_STARTED, PROC_REF(on_charge_started))
 	RegisterSignal(parent, COMSIG_GAUSS_RIFLE_SINGULO_CONJURED, PROC_REF(on_singulo_conjured))
+	RegisterSignal(SSdcs, COMSIG_GLOB_CONTRACTOR_BOMB_EXPLODING, PROC_REF(on_bomb_detonated))
+	RegisterSignal(SSdcs, COMSIG_GLOB_CONTRACTOR_BOMB_DEFUSED, PROC_REF(on_bomb_defused))
+	RegisterSignal(SSdcs, COMSIG_GLOB_HERETIC_ASCENDED, PROC_REF(on_heretic_ascension))
 
 /// Helper proc, plays a sound from a given sound pool.
 /datum/component/dialogue_system/contractor_gun/proc/emit_sound_from_list(list/sound_list, repeatable = FALSE)
@@ -746,6 +763,7 @@
 	contractor_ref = WEAKREF(hero_of_the_story)
 	RegisterSignal(hero_of_the_story, COMSIG_LIVING_DEATH, PROC_REF(on_user_died))
 	RegisterSignal(hero_of_the_story, COMSIG_ATOM_BULLET_ACT, PROC_REF(on_user_shot))
+	RegisterSignal(hero_of_the_story, COMSIG_CONTRACTOR_UI_BOMB_ARMED, PROC_REF(on_bomb_ui_armed)) // Signal is sent to the UI person
 
 /datum/component/dialogue_system/contractor_gun/proc/try_play_pickup_line(mob/living/taker)
 	if(!isliving(taker))
@@ -963,6 +981,31 @@
 /datum/component/dialogue_system/contractor_gun/proc/on_singulo_conjured(datum/source)
 	SIGNAL_HANDLER
 	emit_sound_from_list(darkmatter_singulo_conjured)
+
+/// Plays when the bomb is armed by the contractor via their UI
+/datum/component/dialogue_system/contractor_gun/proc/on_bomb_ui_armed(datum/source)
+	SIGNAL_HANDLER
+	emit_sound_from_list(bomb_activation)
+
+/// Plays when the bomb explodes
+/datum/component/dialogue_system/contractor_gun/proc/on_bomb_detonated(datum/source)
+	SIGNAL_HANDLER
+	var/line_to_play = pick(1,2)
+	emit_sound_from_list(bomb_detonated[line_to_play])
+
+/// Plays when the bomb is defused by the crew
+/datum/component/dialogue_system/contractor_gun/proc/on_bomb_defused(datum/source)
+	SIGNAL_HANDLER
+	var/line_to_play = pick(1,2)
+	emit_sound_from_list(bomb_defused[line_to_play])
+
+/// Plays a line when a heretic ascends
+/datum/component/dialogue_system/contractor_gun/proc/on_heretic_ascension(datum/antagonist/heretic/heretic_datum)
+	SIGNAL_HANDLER
+	if(!heretic_datum?.heretic_path?.route)
+		return
+	var/datum/dialogue_sound/sound = pick_available_sound(apocalypse[heretic_datum.heretic_path.route], victim, parent)
+	sound?.delayed_play(victim, parent, 3 SECONDS)
 
 #undef DARKMATTER_STEVE_ANNOYED
 #undef DARKMATTER_STEVE_REFUSING

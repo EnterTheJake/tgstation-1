@@ -215,7 +215,7 @@
 		victim.gib()
 		return
 	var/dealt_damage = iscarbon(victim) ? damage : damage * inorganic_damage_mult
-	victim.apply_damage(dealt_damage, BRUTE, blocked = 0, forced = TRUE, spread_damage = TRUE, wound_bonus = wound_bonus)
+	victim.apply_damage(dealt_damage, BRUTE, blocked = 0, wound_bonus = wound_bonus, damage_flags = DAMAGE_FORCED | DAMAGE_SPREAD)
 	victim.soundbang_act(SOUNDBANG_STRONG, stun_pwr = 0, damage_pwr = 5, deafen_pwr = deafening_duration)
 	narrow_vision(victim)
 	if(victim.has_quirk(/datum/quirk/frail))

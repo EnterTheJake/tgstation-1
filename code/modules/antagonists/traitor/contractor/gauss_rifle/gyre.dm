@@ -137,7 +137,7 @@
 	do_sparks(3, FALSE, hiding_spot)
 	if(istype(hiding_spot))
 		hiding_spot.deconstruct(FALSE)
-	victim.apply_damage(damage * locker_damage_mult, STAMINA, forced = TRUE)
+	victim.apply_damage(damage * locker_damage_mult, STAMINA, damage_flags = DAMAGE_FORCED)
 	victim.Knockdown(charged_knockdown)
 	victim.adjust_dizzy(locker_disorientation)
 	victim.adjust_confusion(locker_disorientation)

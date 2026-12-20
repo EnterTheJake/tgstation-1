@@ -406,6 +406,7 @@
 	if(chosen_wire.wire_flags & CONTRACTOR_WIRE_DEFUSIVE)
 		//XANTODO DEBUG
 		to_chat(world, "defusal cable cut")
+		SEND_GLOBAL_SIGNAL(COMSIG_GLOB_CONTRACTOR_BOMB_DEFUSED)
 		defuse()
 
 	if(chosen_wire.wire_flags & CONTRACTOR_WIRE_TIME_ADDER)
@@ -471,6 +472,7 @@
 	var/mob/living/carbon/human/victim = owner
 	if(isnull(victim))
 		return
+	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_CONTRACTOR_BOMB_EXPLODING)
 	detonating = TRUE
 	detach_from_owner()
 	// gibbing deletes the chest, and the chest would delete us a second time
