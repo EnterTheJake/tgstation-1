@@ -197,6 +197,7 @@ GLOBAL_LIST_EMPTY(blob_nodes)
 
 /// Announce the blob's victory! Tell everyone that they're about to explode and/or turn into biomass soup and give the overmind a victory lap.
 /mob/eye/blob/proc/begin_victory()
+	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_BLOB_CRITICAL_MASS)
 	victory_in_progress = TRUE
 	priority_announce("Biohazard has reached critical mass. Station loss is imminent.", "Biohazard Alert")
 	SSsecurity_level.set_level(SEC_LEVEL_DELTA)

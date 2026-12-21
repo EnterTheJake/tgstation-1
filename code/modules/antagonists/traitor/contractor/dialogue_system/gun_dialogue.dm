@@ -465,11 +465,14 @@
 		PATH_RUST = list(new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_rust_take1.ogg')), // Rust ascension
 		PATH_VOID = list(new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_void_take1.ogg')), // Void ascension
 
+		COMSIG_GLOB_BLOB_CRITICAL_MASS = list(new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_blob_take1.ogg')), // Blob reaches critical mass
+		/obj/singularity = list(new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_darkmatter_take1.ogg')), // Dark singularity announcement
+		/obj/singularity/dark_matter = list(new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_singularity_take1.ogg')), // Singulo spawned
+
+
 		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_blade_blocks_near_gun_take2.ogg'), // Bullet blocked by blade heretic knife
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_blob_take1.ogg'), // Blob reaches critical mass
 		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_cosmic_stargazer_beam_take1.ogg'), // Witnessing a gazer laser
 		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_cosmic_stargazer_beam_take4.ogg'), // Witnessing a gazer laser
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_darkmatter_take1.ogg'), // Dark singularity announcement
 		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_flesh_worm_spotted.ogg'), // First time you see the worm
 		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_narsie_ritual_take1.ogg'), // Cultists began the ritual
 		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_narsie_ritual_user_is_cultist_take1.ogg'), // Began the ritual as a cultist
@@ -477,7 +480,6 @@
 		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_nuclear_detonation_nanotrasen_rare_take1.ogg'), // Any Nuke going off
 		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_resonance_cascade_take1.ogg'), // Resonance cascade
 		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_revolution_take2.ogg'), // Revs winning
-		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_singularity_take1.ogg'), // Singulo spawned
 		new /datum/dialogue_sound('sound/items/weapons/contractor_gun/apocalypse/apocalypse_tesla_take1.ogg'), // Tesla spawned
 	)
 
@@ -650,6 +652,8 @@
 	RegisterSignal(SSdcs, COMSIG_GLOB_CONTRACTOR_BOMB_EXPLODING, PROC_REF(on_bomb_detonated))
 	RegisterSignal(SSdcs, COMSIG_GLOB_CONTRACTOR_BOMB_DEFUSED, PROC_REF(on_bomb_defused))
 	RegisterSignal(SSdcs, COMSIG_GLOB_HERETIC_ASCENDED, PROC_REF(on_heretic_ascension))
+	RegisterSignal(SSdcs, COMSIG_GLOB_BLOB_CRITICAL_MASS, PROC_REF(on_blob_critical_mass))
+	RegisterSignal(SSdcs, COMSIG_GLOB_SINGULO_CREATED, PROC_REF(on_singulo_creation))
 
 /// Helper proc, plays a sound from a given sound pool.
 /datum/component/dialogue_system/contractor_gun/proc/emit_sound_from_list(list/sound_list, repeatable = FALSE)
@@ -1004,8 +1008,22 @@
 	SIGNAL_HANDLER
 	if(!heretic_datum?.heretic_path?.route)
 		return
-	var/datum/dialogue_sound/sound = pick_available_sound(apocalypse[heretic_datum.heretic_path.route], victim, parent)
-	sound?.delayed_play(victim, parent, 3 SECONDS)
+	var/datum/dialogue_sound/sound = pick_available_sound(apocalypse[heretic_datum.heretic_path.route], parent, parent)
+	sound?.delayed_play(parent, parent, 3 SECONDS)
+
+/// Plays a line when the blob reaches critical mass
+/datum/component/dialogue_system/contractor_gun/proc/on_blob_critical_mass()
+	SIGNAL_HANDLER
+	var/datum/dialogue_sound/sound = pick_available_sound(apocalypse[COMSIG_GLOB_BLOB_CRITICAL_MASS], parent, parent)
+	sound?.delayed_play(parent, parent, 5 SECONDS)
+
+/// Plays a line when any singularity is initialized
+/datum/component/dialogue_system/contractor_gun/proc/on_singulo_creation(type = /obj/singularity)
+	SIGNAL_HANDLER
+	var/datum/dialogue_sound/sound = pick_available_sound(apocalypse[type], parent, parent) // Type can be either normal or dark matter
+	sound?.delayed_play(parent, parent, 3 SECONDS)
+
+
 
 #undef DARKMATTER_STEVE_ANNOYED
 #undef DARKMATTER_STEVE_REFUSING

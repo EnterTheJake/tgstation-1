@@ -57,6 +57,7 @@
 
 /obj/singularity/Initialize(mapload, starting_energy)
 	. = ..()
+	SEND_GLOBAL_SIGNAL(COMSIG_GLOB_SINGULO_CREATED, type)
 
 	energy = starting_energy || energy
 

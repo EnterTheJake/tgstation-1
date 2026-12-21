@@ -86,6 +86,12 @@
 /// Global signal sent when a heretic ascends (/datum/heretic_knowledge/ultimate)
 #define COMSIG_GLOB_HERETIC_ASCENDED "!heretic_ascended"
 
+/// Global signal when the blob has just reached critical mass
+#define COMSIG_GLOB_BLOB_CRITICAL_MASS "!blob_critical_mass"
+
+/// Global signal sent when a singularity is created (/obj/singularity)
+#define COMSIG_GLOB_SINGULO_CREATED "!singulo_formed"
+
 /// Global signal sent when a puzzle piece is completed (light mechanism, etc.) (try_id)
 #define COMSIG_GLOB_PUZZLE_COMPLETED "!puzzle_completed"
 
