@@ -1,7 +1,7 @@
 /datum/mod_theme/contractor
 	name = "contractor"
-	desc = ""
-	extended_desc = ""
+	desc = "" // ANNETODO
+	extended_desc = "" // ANNETODO
 	ui_theme = "syndicate"
 	activation_step_time = 1
 	default_skin = "contractor"

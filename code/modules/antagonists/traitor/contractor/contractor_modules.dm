@@ -1,6 +1,6 @@
 /obj/item/mod/module/infiltrator/contractor
 	name = "Cybersun combat module"
-	desc = "XANTODO Combat module description"
+	desc = "XANTODO Combat module description" // ANNETODO
 	complexity = 0
 	traits_to_add = list(TRAIT_SILENT_FOOTSTEPS, TRAIT_UNKNOWN_APPEARANCE, TRAIT_UNKNOWN_VOICE, TRAIT_HEAD_INJURY_BLOCKED, TRAIT_FASTMED, TRAIT_QUICK_CARRY, TRAIT_FAST_CUFFING)
 	required_slots = list(ITEM_SLOT_FEET, ITEM_SLOT_HEAD, ITEM_SLOT_OCLOTHING, ITEM_SLOT_GLOVES)
@@ -207,7 +207,7 @@
 
 /obj/item/baton_upgrade/cuffing
 	name = "baton cuffing upgrade"
-	desc = "Used to allow a contractor baton to hold handcuffs"
+	desc = "Used to allow a contractor baton to hold handcuffs" // ANNETODO
 	icon_state = "cuff_upgrade"
 	upgrade_flag = BATON_UPGRADE_CUFFING
 
@@ -271,7 +271,7 @@
 	name = "SNATCHER module"
 	desc = "'Seizure of Notable Assets, Targets and Critical Human Enemy Resources'. \n\
 		The module launches a net that traps the target and eventually electrocutes them with a less-than-lethal shock. \n\
-		Simple and clean. Can be destroyed quickly with a decent melee weapon."
+		Simple and clean. Can be destroyed quickly with a decent melee weapon." // ANNETODO
 	incompatible_modules = list(/obj/item/mod/module/energy_net/snatcher)
 	icon = 'code/modules/antagonists/traitor/contractor/icons/contractor_modules.dmi'
 	icon_state = "net"

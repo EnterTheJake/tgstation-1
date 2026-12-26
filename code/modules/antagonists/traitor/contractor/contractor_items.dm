@@ -8,6 +8,7 @@
 	ignore_suit_sensor_level = TRUE
 
 /obj/item/restraints/handcuffs/contractor
+	// ANNETODO name and desc
 	icon = 'code/modules/antagonists/traitor/contractor/icons/contractor_handcuffs.dmi'
 	icon_state = "handcuffs"
 	handcuff_icon = 'code/modules/antagonists/traitor/contractor/icons/contractor_handcuffs.dmi'
@@ -49,7 +50,7 @@
 // Emag
 /obj/item/card/emag/doorjack/contractor
 	name = "contractor emag" // ANNETODO
-	desc = "funny emag for contractors"
+	desc = "funny emag for contractors" // ANNETODO
 	icon = 'code/modules/antagonists/traitor/contractor/icons/contractor_emag.dmi'
 	icon_state = "contractor_emag"
 	charges = 5

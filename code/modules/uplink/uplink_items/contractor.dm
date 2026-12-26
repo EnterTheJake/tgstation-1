@@ -9,7 +9,7 @@
 		tablet computer. Additionally, you'll be granted standard contractor gear to help with your mission - \
 		comes supplied with the tablet, specialised space suit, chameleon jumpsuit and mask, agent card, \
 		and a specialised contractor baton. Buying this permanently shuts down your standard uplink, \
-		and any unspent telecrystals are handed back as raw crystals."
+		and any unspent telecrystals are handed back as raw crystals." // ANNETODO
 	item = /obj/item/storage/box/syndicate/contract_kit
 	category = /datum/uplink_category/contractor
 	cost = 20
@@ -63,7 +63,7 @@
 // TODO make this go down by 2 per succesfull abduction with a minimum of 6
 /datum/uplink_item/contractor/drone
 	name = "Contractor Retrieval Drone"
-	desc = "A cyborg chassis built for pickups rather than fights. It cloaks, hovers on ion thrusters, and can 		swallow a target whole to carry them to the dropoff. Arrives by pod, crewed by a fellow agent who 		answers to you."
+	desc = "A cyborg chassis built for pickups rather than fights. It cloaks, hovers on ion thrusters, and can 		swallow a target whole to carry them to the dropoff. Arrives by pod, crewed by a fellow agent who 		answers to you." // ANNETODO
 	item = /obj/item/antag_spawner/loadout/contractor/borg
 	limited_stock = 1
 	cost = 0//12
@@ -73,7 +73,7 @@
 	desc = "A scoped, suppressed gauss weapon built for utility and subterfuge rather than protracted \
 		firefights. Ships in a maintenance case alongside a spare nanite cell, chambered in 2mm FM and \
 		loaded with the standard and gyre patterns. Scoping in and holding the shot empowers whatever \
-		round is selected, at a steeper nanite cost."
+		round is selected, at a steeper nanite cost." // ANNETODO
 	item = /obj/item/storage/contractor_gun_case
 	limited_stock = 1
 	cost = 0//7
@@ -122,7 +122,7 @@
 
 /datum/uplink_item/contractor/XANTODO/baton_cuffing
 	name = "Baton cuffing upgrade"
-	desc = "Gives your baton the ability to cuff victims"
+	desc = "Gives your baton the ability to cuff victims" // ANNETODO
 	cost = 0
 	item = /obj/item/baton_upgrade/cuffing
 

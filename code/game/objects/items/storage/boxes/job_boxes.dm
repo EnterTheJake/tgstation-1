@@ -321,7 +321,7 @@
 	new/obj/item/skillchip/job/engineer(src)
 
 /obj/item/storage/box/contractor/fulton_extraction
-	name = "Fulton Extraction Kit"
+	name = "Fulton Extraction Kit" // ANNETODO desc
 	icon_state = "syndiebox"
 	illustration = "writing_syndie"
 

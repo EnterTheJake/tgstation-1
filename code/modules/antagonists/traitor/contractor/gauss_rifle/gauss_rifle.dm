@@ -1,7 +1,7 @@
 /obj/item/gun/energy/gauss_rifle
 	name = "Raijin Horizon Gauss Rifle"
 	desc = "The Raijin is a gauss type weapon designed more for utility and subterfuge rather than protracted combat engagements. \n\
-		Scoped and suppressed. Chambered in 2mm FM (ferromagnetic)."
+		Scoped and suppressed. Chambered in 2mm FM (ferromagnetic)." // ANNETODO
 	icon = 'code/modules/antagonists/traitor/contractor/icons/contractor_gun_item.dmi'
 	lefthand_file = 'code/modules/antagonists/traitor/contractor/icons/contractor_gun_inhand_left.dmi'
 	righthand_file = 'code/modules/antagonists/traitor/contractor/icons/contractor_gun_inhand_right.dmi'
@@ -171,11 +171,11 @@
 	. = ..()
 	. += "The Raijin Horizon Gauss Rifle is slow to fire but fires a high velocity, high impact, high penetration round."
 	. += "Has an implant restricted firing pin similar to nuclear operatives, and can only be fired by users with the Cybersun authorization implant. "
-	. += "The case contains the gun and a spare nanite cell, and ships loaded with the standard and gyre patterns."
+	. += "The case contains the gun and a spare nanite cell, and ships loaded with the standard and gyre patterns." // ANNETODO
 	. += "Applying a purchased magazine to the gun teaches its fabricator that pattern, adding the round to the fire selector."
 	. += "Scoping in and holding the shot spins the selected round up into an empowered version of itself."
 	. += "Each projectile type expends more 'ammunition' from the magazine, which acts more like a battery than a traditional magazine."
-	. += "Recharging these magazines requires either using a recharger, or the weapon case that came with the gun."
+	. += "Recharging these magazines requires either using a recharger, or the weapon case that came with the gun." // ANNETODO
 
 /obj/item/gun/energy/gauss_rifle/update_icon_state()
 	. = ..()
