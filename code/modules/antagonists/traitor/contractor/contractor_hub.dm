@@ -69,7 +69,7 @@
 		if(lowest_payout == 0 || total_payout < lowest_payout)
 			lowest_payout = total_payout
 
-/datum/contractor_hub/proc/create_contracts(list/to_generate = list(CONTRACT_PAYOUT_MEDIUM, CONTRACT_PAYOUT_SMALL, CONTRACT_PAYOUT_SMALL))
+/datum/contractor_hub/proc/create_contracts(list/to_generate = list(CONTRACT_PAYOUT_MEDIUM, CONTRACT_PAYOUT_SMALL, CONTRACT_PAYOUT_SMALL, CONTRACT_PAYOUT_SMALL, CONTRACT_PAYOUT_SMALL))
 #ifndef TESTING
 	//What the fuck
 	if(length(to_generate) > length(GLOB.manifest.locked))
@@ -92,8 +92,8 @@
 
 	// Generate contracts, and find the lowest paying. Contractors are excluded so nobody
 	// gets a contract on themselves or another contractor sharing this hub.
-	var/list/target_blacklist = assigned_targets + contractor_minds
 	for(var/i in 1 to to_generate.len)
+		var/list/target_blacklist = assigned_targets + contractor_minds
 		var/datum/syndicate_contract/contract_to_add = new(target_blacklist, to_generate[i])
 		var/contract_payout_total = contract_to_add.contract.payout + contract_to_add.contract.payout_bonus
 

@@ -18,6 +18,7 @@
 			minimum setting of 10 seconds."
 	item = /obj/item/grenade/c4
 	cost = 1
+	purchasable_from = ~UPLINK_CONTRACTOR
 
 /datum/uplink_item/explosives/x4
 	name = "Composition X-4"
@@ -27,7 +28,7 @@
 	item = /obj/item/grenade/c4/x4
 	cost = 2
 	limited_stock = 5
-	purchasable_from = ~UPLINK_ALL_SYNDIE_OPS //nukies get their own version
+	purchasable_from = ~(UPLINK_ALL_SYNDIE_OPS | UPLINK_CONTRACTOR) //nukies get their own version
 
 /datum/uplink_item/explosives/c4bag
 	name = "Bag of C-4 explosives"
@@ -36,7 +37,7 @@
 	cost = 5 // 50% discount!
 	cant_discount = TRUE
 	limited_stock = 2
-	purchasable_from = ~UPLINK_ALL_SYNDIE_OPS //nukies get their own version
+	purchasable_from = ~(UPLINK_ALL_SYNDIE_OPS | UPLINK_CONTRACTOR) //nukies get their own version
 
 /datum/uplink_item/explosives/frag
 	name = "Frag Grenade"
@@ -91,14 +92,14 @@
 	item = /obj/item/grenade/syndieminibomb
 	cost = 2
 	limited_stock = 4
-	purchasable_from = ~UPLINK_ALL_SYNDIE_OPS /// Ops get their own version.
+	purchasable_from = ~(UPLINK_ALL_SYNDIE_OPS | UPLINK_CONTRACTOR) /// Ops get their own version.
 
 /datum/uplink_item/explosives/syndicate_bomb/emp
 	name = "Syndicate EMP Bomb"
 	desc = "A variation of the syndicate bomb designed to produce a large EMP effect."
 	item = /obj/item/sbeacondrop/emp
 	cost = 7
-	purchasable_from = ~UPLINK_ALL_SYNDIE_OPS /// Ops get their own version.
+	purchasable_from = ~(UPLINK_ALL_SYNDIE_OPS | UPLINK_CONTRACTOR) /// Ops get their own version.
 	limited_discount_stock = 4
 
 /datum/uplink_item/explosives/syndicate_bomb/emp/New()
@@ -116,7 +117,7 @@
 		The bomb core can be pried out and manually detonated with other explosives."
 	item = /obj/item/sbeacondrop/bomb
 	cost = 11
-	purchasable_from = ~UPLINK_ALL_SYNDIE_OPS /// Ops get their own version.
+	purchasable_from = ~(UPLINK_ALL_SYNDIE_OPS | UPLINK_CONTRACTOR) /// Ops get their own version.
 	limited_discount_stock = 4
 
 /datum/uplink_item/explosives/earthcracker

@@ -13,6 +13,7 @@
 /// Trim for the contractor's agent card. Syndicate hardware, including their drone's cover lock, answers to it.
 /datum/id_trim/syndicom/contractor
 	assignment = "Syndicate Contractor"
+	trim_state = null
 	big_pointer = FALSE
 
 /// Trim for Syndicate mobs, outfits and corpses.

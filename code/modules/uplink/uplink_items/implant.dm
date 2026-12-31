@@ -24,6 +24,7 @@
 	item = /obj/item/storage/box/syndie_kit/imp_radio
 	cost = 4
 	restricted = TRUE
+	purchasable_from = ~UPLINK_CONTRACTOR
 
 
 /datum/uplink_item/implants/stealthimplant
@@ -49,7 +50,7 @@
 	// An empty uplink is kinda useless.
 	surplus = 0
 	restricted = TRUE
-	purchasable_from = parent_type::purchasable_from & ~UPLINK_SPY
+	purchasable_from = parent_type::purchasable_from & ~(UPLINK_SPY | UPLINK_CONTRACTOR)
 
 /datum/uplink_item/implants/uplink/spawn_item(spawn_path, mob/user, datum/uplink_handler/uplink_handler, atom/movable/source)
 	var/obj/item/storage/box/syndie_kit/uplink_box = ..()

@@ -137,6 +137,11 @@
 
 	new /obj/effect/pod_landingzone(empty_pod_turf, empty_pod)
 
+/datum/syndicate_contract/proc/get_payout(mob/living/victim)
+	if(victim.stat == DEAD)
+		return CEILING(contract.payout * CONTRACT_DEAD_PAYOUT_MULTIPLIER, 1)
+	return contract.payout + contract.payout_bonus
+
 /datum/syndicate_contract/proc/enter_check(datum/source, sent_mob)
 	SIGNAL_HANDLER
 	var/obj/structure/closet/supplypod/extractionpod/pod = source
@@ -148,10 +153,8 @@
 	contract.dropoff_used = get_area(person_sent)
 	if(person_sent == contract.target.current)
 		if(!isnull(traitor_data))
-			traitor_data.uplink_handler.contractor_state.contract_TC_to_redeem += contract.payout
+			traitor_data.uplink_handler.contractor_state.contract_TC_to_redeem += get_payout(person_sent)
 			traitor_data.uplink_handler.contractor_state.contracts_completed++
-			if(person_sent.stat != DEAD)
-				traitor_data.uplink_handler.contractor_state.contract_TC_to_redeem += contract.payout_bonus
 			contractor_uplink = WEAKREF(traitor_data.uplink_handler.contractor_state)
 		status = CONTRACT_STATUS_COMPLETE
 		if(traitor_data?.uplink_handler?.contractor_state?.current_contract == src)

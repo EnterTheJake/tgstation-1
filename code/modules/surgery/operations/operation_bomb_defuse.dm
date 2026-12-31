@@ -57,4 +57,4 @@
 		span_notice("[surgeon] begins to mess with the wires inside the bomb, opening the hatch to get better access."),
 		span_notice("[surgeon] begins to mess with the wires trapped inside the bomb."),
 	)
-	bomb.perform_defusal(surgeon)
+	INVOKE_ASYNC(bomb, TYPE_PROC_REF(/obj/item/contractor_bomb, perform_defusal), surgeon)

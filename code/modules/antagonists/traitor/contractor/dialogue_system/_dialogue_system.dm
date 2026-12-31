@@ -4,6 +4,7 @@
 	/// Volume for playback.
 	var/volume = 100
 	var/vary = FALSE
+	var/falloff_distance = SOUND_DEFAULT_FALLOFF_DISTANCE
 	/// Assigned by the owning dialogue component instance.
 	var/channel = 0
 	/// Relative selection chance used by the dialogue system.
@@ -160,7 +161,7 @@
 	return execute_playback(player, location)
 
 /datum/dialogue_sound/proc/emit_sound(mob/player, atom/location)
-	playsound(location, sound_path, volume, vary, channel = channel, ignore_walls = FALSE, volume_preference = volume_preference)
+	playsound(location, sound_path, volume, vary, channel = channel, ignore_walls = FALSE, falloff_distance = falloff_distance, volume_preference = volume_preference)
 
 /datum/dialogue_sound/local/can_play(mob/player, atom/location)
 	if(!player)
@@ -220,6 +221,7 @@
 	var/list/signals_to_unregister = list(COMSIG_ITEM_PICKUP, COMSIG_ITEM_DROPPED)
 	/// Unique channel for this dialogue system instance.
 	var/dialogue_channel
+	var/sound_falloff_distance = SOUND_DEFAULT_FALLOFF_DISTANCE
 	/// Sounds played when the parent is picked up.
 	var/list/pickup_sounds
 	/// Sounds played when the parent is dropped.
@@ -247,6 +249,7 @@
 /datum/component/dialogue_system/proc/apply_channel_to_sound_list(list/sounds)
 	for(var/datum/dialogue_sound/sound as anything in sounds)
 		sound.channel = dialogue_channel
+		sound.falloff_distance = sound_falloff_distance
 
 /datum/component/dialogue_system/proc/apply_channel_to_sound_pool_list(list/sound_pools)
 	for(var/list/sounds as anything in sound_pools)

@@ -1020,7 +1020,22 @@ GLOBAL_LIST_INIT(safe_dropoff_areas, list(
 	/area/mine
 ))
 
-GLOBAL_LIST_INIT(unsafe_dropoff_areas, subtypesof(/area/station) - dangerous_dropoff_areas)
+GLOBAL_LIST_INIT(unsafe_dropoff_areas, init_unsafe_dropoff_areas())
+
+/proc/init_unsafe_dropoff_areas()
+	var/list/excluded_areas = typecacheof(GLOB.dangerous_dropoff_areas + GLOB.safe_dropoff_areas)
+	var/list/unsafe_areas = list()
+	for(var/area_type in subtypesof(/area/station))
+		if(excluded_areas[area_type] || contains_safe_dropoff(area_type))
+			continue
+		unsafe_areas += area_type
+	return unsafe_areas
+
+/proc/contains_safe_dropoff(area_type)
+	for(var/safe_area in GLOB.safe_dropoff_areas)
+		if(ispath(safe_area, area_type))
+			return TRUE
+	return FALSE
 
 
 /datum/objective/contract

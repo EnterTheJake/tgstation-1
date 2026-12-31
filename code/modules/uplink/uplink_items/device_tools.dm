@@ -47,6 +47,7 @@
 	cost = 2
 	surplus = 75
 	restricted = TRUE
+	purchasable_from = ~UPLINK_CONTRACTOR
 
 /datum/uplink_item/device_tools/syndietome
 	name = "Syndicate Tome"
@@ -58,6 +59,7 @@
 			Can also be used in-hand to 'claim' it, granting you priest-like abilities -- no training required!"
 	item = /obj/item/book/bible/syndicate
 	cost = 5
+	purchasable_from = ~UPLINK_CONTRACTOR
 
 /datum/uplink_item/device_tools/tram_remote
 	name = "Tram Remote Control"
@@ -100,6 +102,7 @@
 			Comes with 4 charges, recharges randomly. Warranty null and void if exposed to an electromagnetic pulse."
 	item = /obj/item/storage/box/syndie_kit/syndicate_teleporter
 	cost = 8
+	purchasable_from = ~UPLINK_CONTRACTOR
 
 /datum/uplink_item/device_tools/camera_app
 	name = "SyndEye Program"
@@ -121,6 +124,7 @@
 			After hacking a certain number of airlocks, the device will require some time to recharge."
 	item = /obj/item/card/emag/doorjack
 	cost = 3
+	purchasable_from = ~UPLINK_CONTRACTOR
 
 /datum/uplink_item/device_tools/fakenucleardisk
 	name = "Decoy Nuclear Authentication Disk"
@@ -206,6 +210,7 @@
 	cost = 5
 	surplus = 75
 	restricted = TRUE
+	purchasable_from = ~UPLINK_CONTRACTOR
 
 /datum/uplink_item/device_tools/emag
 	name = "Cryptographic Sequencer"
@@ -213,6 +218,7 @@
 			in electronic devices, subverts intended functions, and easily breaks security mechanisms. Cannot be used to open airlocks."
 	item = /obj/item/card/emag
 	cost = 4
+	purchasable_from = ~UPLINK_CONTRACTOR
 
 /datum/uplink_item/device_tools/stimpack
 	name = "Stimpack"
@@ -268,6 +274,7 @@
 	item = /obj/item/powersink
 	cost = 11
 	limited_stock = 1
+	purchasable_from = ~UPLINK_CONTRACTOR
 
 /datum/uplink_item/device_tools/syndicate_contacts
 	name = "Polarized Contact Lenses"

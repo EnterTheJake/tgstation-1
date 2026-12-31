@@ -17,6 +17,7 @@
 		COMSIG_CONTRACTOR_PRE_EXPLOSION,
 		COMSIG_CONTRACTOR_BOMB_TIME_LOWERED,
 	)
+	sound_falloff_distance = 3
 
 	/// Reference to the mob that the bomb is attached to
 	var/datum/weakref/bomb_wearer
@@ -78,57 +79,57 @@
 	 * 5 - The bomb will explode past the maximum amount with a nuclear core installed -> explosion_successful_nuclear
 	*/
 	admin_abuse = list(
-		new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/admin_abuse/adminabuse1_take1.ogg', priority = 4),
-		new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/admin_abuse/adminabuse2_take1.ogg', priority = 4),
-		new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/admin_abuse/adminabuse3_take1.ogg', priority = 4),
+		new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/admin_abuse/adminabuse1_take1.ogg', priority = 5),
+		new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/admin_abuse/adminabuse2_take1.ogg', priority = 5),
+		new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/admin_abuse/adminabuse3_take1.ogg', priority = 5),
 	)
 
 	explosion_successful = list(
 		DEFAULT_BOMB_SOUND = list(
-			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/explosion_successful/explosion_successful2.ogg', priority = 3),
-			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/explosion_successful/explosion_successful3.ogg', priority = 3),
-			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/explosion_successful/explosion_successful5.ogg', priority = 3),
-			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/explosion_successful/explosion_successful6.ogg', priority = 3),
-			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/explosion_successful/explosion_successful7.ogg', priority = 3),
+			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/explosion_successful/explosion_successful2.ogg', priority = 5),
+			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/explosion_successful/explosion_successful3.ogg', priority = 5),
+			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/explosion_successful/explosion_successful5.ogg', priority = 5),
+			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/explosion_successful/explosion_successful6.ogg', priority = 5),
+			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/explosion_successful/explosion_successful7.ogg', priority = 5),
 		),
 		JOB_CLOWN = list(
-			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/clown/clown_detonation/clown_detonation1_take1.ogg', priority = 3),
-			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/clown/clown_detonation/clown_detonation2_take2.ogg', priority = 3),
+			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/clown/clown_detonation/clown_detonation1_take1.ogg', priority = 5),
+			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/clown/clown_detonation/clown_detonation2_take2.ogg', priority = 5),
 		),
 		/datum/species/human/felinid = list(
-			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/felinid/felinid_detonation/victim_felinid10_take1.ogg', priority = 3),
+			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/felinid/felinid_detonation/victim_felinid10_take1.ogg', priority = 5),
 		),
 	)
 
 	explosion_successful_upgraded = list(
 		DEFAULT_BOMB_SOUND = list(
-			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/explosion_successful/explosion_successful4.ogg', priority = 3),
-			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/explosion_successful/explosion_successful1_take1.ogg', priority = 3),
-			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/bomb_bad_wire_explosion/bad_wire_explosion2.ogg', priority = 3),
-			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/bomb_bad_wire_explosion/bad_wire_explosion3.ogg', priority = 3),
+			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/explosion_successful/explosion_successful4.ogg', priority = 5),
+			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/explosion_successful/explosion_successful1_take1.ogg', priority = 5),
+			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/bomb_bad_wire_explosion/bad_wire_explosion2.ogg', priority = 5),
+			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/bomb_bad_wire_explosion/bad_wire_explosion3.ogg', priority = 5),
 		),
 		JOB_CLOWN = list(
-			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/clown/clown_detonation/clown_bad_wire_detonation1_take1.ogg', priority = 3),
-			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/clown/clown_detonation/clown_bad_wire_detonation2_take1.ogg', priority = 3),
+			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/clown/clown_detonation/clown_bad_wire_detonation1_take1.ogg', priority = 5),
+			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/clown/clown_detonation/clown_bad_wire_detonation2_take1.ogg', priority = 5),
 		),
 		/datum/species/human/felinid = list(
-			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/felinid/felinid_detonation/victim_felinid10_take1.ogg', priority = 3),
+			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/felinid/felinid_detonation/victim_felinid10_take1.ogg', priority = 5),
 		),
 	)
 
 	explosion_successful_voltaic = list(
 		DEFAULT_BOMB_SOUND = list(
-			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/bomb_bad_wire_explosion/bad_wire_explosion4.ogg', priority = 4),
+			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/bomb_bad_wire_explosion/bad_wire_explosion4.ogg', priority = 5),
 		),
 		JOB_CLOWN = list(
-			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/clown/clown_detonation/clown_detonation_tesla.ogg', priority = 4),
+			new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/clown/clown_detonation/clown_detonation_tesla.ogg', priority = 5),
 		),
 	)
 
 	explosion_successful_nuclear = list(
-		new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/nuclear/detonation/nuke_detonation1_take1.ogg', priority = 4),
-		new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/nuclear/detonation/nuke_detonation2_take1.ogg', priority = 4),
-		new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/nuclear/detonation/nuke_detonation3_take1.ogg', priority = 4),
+		new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/nuclear/detonation/nuke_detonation1_take1.ogg', priority = 5),
+		new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/nuclear/detonation/nuke_detonation2_take1.ogg', priority = 5),
+		new /datum/dialogue_sound('sound/items/weapons/contractor_bomb/nuclear/detonation/nuke_detonation3_take1.ogg', priority = 5),
 	)
 
 	bomb_activated = list(
@@ -440,11 +441,13 @@
 	apply_channel_to_sound_list(explosion_successful_nuclear)
 	apply_channel_to_sound_pool_list(assoc_to_values(greeting))
 	apply_channel_to_sound_list(greeting_changeling)
-	apply_channel_to_sound_pool_list(assoc_to_values(assoc_to_values(timer_lines)))
+	for(var/wearer_type in timer_lines)
+		apply_channel_to_sound_pool_list(assoc_to_values(timer_lines[wearer_type]))
 
 	apply_channel_to_sound_list(admin_abuse)
 	apply_channel_to_sound_list(bomb_maskless)
 	apply_channel_to_sound_list(explodes_cutely)
+	apply_channel_to_sound_list(fork_surgery)
 	apply_channel_to_sound_pool_list(assoc_to_values(mid_surgery))
 	apply_channel_to_sound_list(core_insertion)
 	apply_channel_to_sound_pool_list(assoc_to_values(nuclear_idle))
@@ -533,11 +536,7 @@
 	SIGNAL_HANDLER
 	var/list/sound_pool
 	if(wire_flags & CONTRACTOR_WIRE_EXPLOSIVE)
-		if(source.upgraded_explosion) // Means the bomb is about to explode
-			pre_explosion(source, source.explosion_flags)
-			return
-		else
-			sound_pool = has_special_line(bomb_bad_wire_upgrade)
+		sound_pool = has_special_line(bomb_bad_wire_upgrade)
 	if(wire_flags & CONTRACTOR_WIRE_DEFUSIVE)
 		sound_pool = has_special_line(bomb_deactivated_surgery)
 		COOLDOWN_START(src, last_idle, 1 MINUTES)

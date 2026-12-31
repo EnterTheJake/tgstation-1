@@ -43,6 +43,7 @@
 	item = /obj/item/storage/box/syndie_kit/chemical
 	cost = 6
 	surplus = 50
+	purchasable_from = ~UPLINK_CONTRACTOR
 
 /datum/uplink_item/stealthy_weapons/carnivorous_blood
 	name = "Carnivorous Blood"
@@ -110,4 +111,4 @@
 	item = /obj/item/gun/energy/recharge/ebow
 	cost = 10
 	surplus = 50
-	purchasable_from = ~UPLINK_ALL_SYNDIE_OPS
+	purchasable_from = ~(UPLINK_ALL_SYNDIE_OPS | UPLINK_CONTRACTOR)

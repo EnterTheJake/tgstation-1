@@ -399,9 +399,9 @@
 		to_chat(world, "explosive cable cut")
 
 		if(upgraded_explosion)
-			return // The signal sent to the dialogue system handles the exploding
-		else
-			upgrade_explosion() // No math here, you can either benefit or suffer from this
+			pre_explosion()
+			return
+		upgrade_explosion()
 
 	if(chosen_wire.wire_flags & CONTRACTOR_WIRE_DEFUSIVE)
 		//XANTODO DEBUG
